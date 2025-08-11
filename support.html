@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Waste No More</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .support-content {
+            padding: 60px 0;
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar a {
+            text-decoration: none;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .sidebar a:hover {
+            color: #667eea;
+        }
+        
+        .main-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #555;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .faq-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faq-answer {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .code {
+            background: #f1f3f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🗑️ Waste No More</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Support Center</h1>
+            <p>Get help with Waste No More and make the most of your food tracking experience</p>
+        </div>
+    </section>
+
+    <section class="support-content">
+        <div class="container">
+            <div class="support-grid">
+                <aside class="sidebar">
+                    <h3>Quick Navigation</h3>
+                    <ul>
+                        <li><a href="#getting-started">Getting Started</a></li>
+                        <li><a href="#adding-food">Adding Food Items</a></li>
+                        <li><a href="#notifications">Notifications</a></li>
+                        <li><a href="#categories">Managing Categories</a></li>
+                        <li><a href="#barcode-scanning">Barcode Scanning</a></li>
+                        <li><a href="#dashboard">Dashboard & Analytics</a></li>
+                        <li><a href="#settings">Settings</a></li>
+                        <li><a href="#faq">Frequently Asked Questions</a></li>
+                        <li><a href="#troubleshooting">Troubleshooting</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                    </ul>
+                </aside>
+
+                <main class="main-content">
+                    <section id="getting-started" class="section">
+                        <h2>Getting Started</h2>
+                        <p>Welcome to Waste No More! This guide will help you get started with tracking your food inventory and reducing waste.</p>
+                        
+                        <h3>First Steps</h3>
+                        <ol>
+                            <li><strong>Download and Install:</strong> Get the app from the App Store or Google Play</li>
+                            <li><strong>Grant Permissions:</strong> Allow camera access for barcode scanning and photo capture</li>
+                            <li><strong>Enable Notifications:</strong> Set up expiry alerts to never miss important dates</li>
+                            <li><strong>Add Your First Item:</strong> Start by adding a few items from your kitchen</li>
+                        </ol>
+                        
+                        <h3>Key Features Overview</h3>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>📱 Dashboard</strong><br>
+                                View your food inventory summary and waste reduction progress
+                            </div>
+                            <div class="feature-item">
+                                <strong>📦 Inventory</strong><br>
+                                Manage all your food items with search, sort, and filter options
+                            </div>
+                            <div class="feature-item">
+                                <strong>🗂️ Categories</strong><br>
+                                Organize items by food type for better management
+                            </div>
+                            <div class="feature-item">
+                                <strong>⚙️ Settings</strong><br>
+                                Customize notifications, manage data, and app preferences
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="adding-food" class="section">
+                        <h2>Adding Food Items</h2>
+                        <p>There are several ways to add food items to your inventory:</p>
+                        
+                        <h3>Manual Entry</h3>
+                        <ol>
+                            <li>Tap the <span class="code">+</span> button in the Inventory tab</li>
+                            <li>Fill in the item details:
+                                <ul>
+                                    <li><strong>Name:</strong> Enter the food item name</li>
+                                    <li><strong>Category:</strong> Select from predefined categories</li>
+                                    <li><strong>Quantity:</strong> Specify amount and unit</li>
+                                    <li><strong>Expiry Date:</strong> Set when the item expires</li>
+                                    <li><strong>Storage Location:</strong> Where you store the item</li>
+                                    <li><strong>Notes:</strong> Additional information (optional)</li>
+                                </ul>
+                            </li>
+                            <li>Add a photo by tapping the camera icon</li>
+                            <li>Save the item</li>
+                        </ol>
+                        
+                        <h3>Barcode Scanning</h3>
+                        <ol>
+                            <li>Tap the barcode scanner icon</li>
+                            <li>Point your camera at the barcode</li>
+                            <li>The app will automatically fill in available information</li>
+                            <li>Review and complete any missing details</li>
+                            <li>Save the item</li>
+                        </ol>
+                    </section>
+
+                    <section id="notifications" class="section">
+                        <h2>Notifications</h2>
+                        <p>Stay informed about expiring food items with customizable notifications.</p>
+                        
+                        <h3>Setting Up Notifications</h3>
+                        <ol>
+                            <li>Go to Settings → Notifications</li>
+                            <li>Enable "Expiry Notifications"</li>
+                            <li>Set how many days before expiry you want to be notified</li>
+                            <li>Choose your preferred notification time</li>
+                        </ol>
+                        
+                        <h3>Notification Types</h3>
+                        <ul>
+                            <li><strong>Expiry Alerts:</strong> Reminders before items expire</li>
+                            <li><strong>Daily Summary:</strong> Overview of items expiring soon</li>
+                            <li><strong>Test Notifications:</strong> Check if notifications are working</li>
+                        </ul>
+                    </section>
+
+                    <section id="categories" class="section">
+                        <h2>Managing Categories</h2>
+                        <p>Organize your food items using the built-in category system.</p>
+                        
+                        <h3>Available Categories</h3>
+                        <div class="feature-list">
+                            <div class="feature-item">🍎 Fruits</div>
+                            <div class="feature-item">🥬 Vegetables</div>
+                            <div class="feature-item">🥩 Meat & Poultry</div>
+                            <div class="feature-item">🐟 Seafood</div>
+                            <div class="feature-item">🥛 Dairy</div>
+                            <div class="feature-item">🍞 Grains & Bread</div>
+                            <div class="feature-item">🥫 Canned Goods</div>
+                            <div class="feature-item">🧊 Frozen Foods</div>
+                            <div class="feature-item">🥤 Beverages</div>
+                            <div class="feature-item">🍯 Condiments & Spices</div>
+                            <div class="feature-item">🍪 Snacks</div>
+                            <div class="feature-item">📦 Other</div>
+                        </div>
+                    </section>
+
+                    <section id="barcode-scanning" class="section">
+                        <h2>Barcode Scanning</h2>
+                        <p>Quickly add items using the built-in barcode scanner.</p>
+                        
+                        <h3>How to Scan</h3>
+                        <ol>
+                            <li>Ensure good lighting conditions</li>
+                            <li>Hold your device steady</li>
+                            <li>Point the camera at the barcode</li>
+                            <li>Wait for the app to recognize and process the code</li>
+                        </ol>
+                        
+                        <h3>Troubleshooting Scanning Issues</h3>
+                        <ul>
+                            <li><strong>Blurry Image:</strong> Clean your camera lens and ensure steady hands</li>
+                            <li><strong>Poor Recognition:</strong> Try different angles and distances</li>
+                            <li><strong>No Product Found:</strong> Some barcodes may not be in the database - add manually</li>
+                        </ul>
+                    </section>
+
+                    <section id="dashboard" class="section">
+                        <h2>Dashboard & Analytics</h2>
+                        <p>Track your food management progress with comprehensive analytics.</p>
+                        
+                        <h3>Dashboard Cards</h3>
+                        <ul>
+                            <li><strong>Items Added Today:</strong> Track daily food additions</li>
+                            <li><strong>Items Added This Week:</strong> Weekly tracking summary</li>
+                            <li><strong>Total Items:</strong> Complete inventory count</li>
+                            <li><strong>Expiring Soon:</strong> Items requiring immediate attention</li>
+                        </ul>
+                        
+                        <h3>Waste Reduction Score</h3>
+                        <p>Monitor your progress in reducing food waste based on consumption patterns and expired items.</p>
+                    </section>
+
+                    <section id="settings" class="section">
+                        <h2>Settings</h2>
+                        <p>Customize your Waste No More experience.</p>
+                        
+                        <h3>Available Settings</h3>
+                        <ul>
+                            <li><strong>Notifications:</strong> Configure expiry alerts and timing</li>
+                            <li><strong>Data Management:</strong> Export, import, or reset your data</li>
+                            <li><strong>Language:</strong> Choose from English, Japanese, Chinese (Simplified/Traditional)</li>
+                            <li><strong>About:</strong> App version, privacy policy, and terms of service</li>
+                        </ul>
+                    </section>
+
+                    <section id="faq" class="section">
+                        <h2>Frequently Asked Questions</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Q: How do I mark an item as consumed?</div>
+                            <div class="faq-answer">A: Swipe left on any item in your inventory and tap "Mark as Consumed" or tap the item and use the consume button in the detail view.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Q: Can I edit an item after adding it?</div>
+                            <div class="faq-answer">A: Yes! Tap on any item to view its details, then tap the "Edit" button to modify information like expiry date, quantity, or notes.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Q: What happens to consumed items?</div>
+                            <div class="faq-answer">A: Consumed items are moved to the Archive section where you can view your consumption history. Items older than 3 months are automatically cleaned up.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Q: How do I backup my data?</div>
+                            <div class="faq-answer">A: Go to Settings → Data Management → Export Data to create a backup of your inventory. You can also import data from a previous backup.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Q: Why am I not receiving notifications?</div>
+                            <div class="faq-answer">A: Check that notifications are enabled in both the app settings and your device's notification settings. Also ensure you have items with upcoming expiry dates.</div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Q: Can I use the app offline?</div>
+                            <div class="faq-answer">A: Yes! Waste No More works completely offline. All your data is stored locally on your device for privacy and accessibility.</div>
+                        </div>
+                    </section>
+
+                    <section id="troubleshooting" class="section">
+                        <h2>Troubleshooting</h2>
+                        
+                        <h3>Common Issues and Solutions</h3>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">App crashes or freezes</div>
+                            <div class="faq-answer">
+                                <ol>
+                                    <li>Force close and restart the app</li>
+                                    <li>Restart your device</li>
+                                    <li>Ensure you have the latest app version</li>
+                                    <li>Free up device storage space</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Camera not working for barcode scanning</div>
+                            <div class="faq-answer">
+                                <ol>
+                                    <li>Check camera permissions in device settings</li>
+                                    <li>Close other apps using the camera</li>
+                                    <li>Clean your camera lens</li>
+                                    <li>Restart the app</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Data not syncing or missing items</div>
+                            <div class="faq-answer">
+                                <ol>
+                                    <li>Check if items are in the Archive section</li>
+                                    <li>Verify you're looking in the correct category</li>
+                                    <li>Try refreshing the inventory view</li>
+                                    <li>Restart the app</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+            
+            <div id="contact" class="contact-info">
+                <h3>Still Need Help?</h3>
+                <p>If you can't find the answer to your question, we're here to help!</p>
+                <p>Email us at: <a href="mailto:support@wastenomore.app">support@wastenomore.app</a></p>
+                <p>We typically respond within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
